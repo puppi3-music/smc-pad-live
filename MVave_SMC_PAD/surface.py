@@ -34,7 +34,7 @@ from .StartupIntro import StartupIntro
 SCRIPT_NAME = 'MVave_SMC_PAD'
 # Raise by one in every change to this script, so the 'loaded' line in a
 # user's Log.txt says which version they have installed.
-SCRIPT_REVISION = 1
+SCRIPT_REVISION = 2
 
 
 def _knobs_instance():

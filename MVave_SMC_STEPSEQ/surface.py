@@ -30,7 +30,7 @@ from .steps import (to_step, step_count, true_step_count, worth_following, page_
 SCRIPT_NAME = 'MVave_SMC_STEPSEQ'
 # Raise by one in every change to this script, so the 'loaded' line in a
 # user's Log.txt says which version they have installed.
-SCRIPT_REVISION = 1
+SCRIPT_REVISION = 2
 NOTE_ON, NOTE_OFF = 0x90, 0x80
 
 
@@ -498,8 +498,9 @@ class MVave_SMC_STEPSEQ(ControlSurface):
         pad = kit.pad(pitch)
         if kit.rack is not None and pad is not None:
             kit.rack.view.selected_drum_pad = pad
-        if self._overview:
-            self._window = clamp_window(pitch)
+        # In either view: the overview always opens with the picked drum on
+        # its bottom row (the user guide promises this for Stop).
+        self._window = clamp_window(pitch)
         self._announce_lane(kit)
         self._draw()
 

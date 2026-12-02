@@ -174,12 +174,18 @@ class ExistingChords(ChordDeviceCase, unittest.TestCase):
     def test_users_own_chord_on(self):
         self.check_users_chord(True)
 
-    # Open question: the carried-over ChordDevices switches an untagged Chord
-    # that is off on for preset 4 (and off again after); the expected
-    # behaviour is that it is never touched. Left as found until that is decided.
-    @unittest.expectedFailure
+    # Decided (2026-12): a Chord the user added and switched off is switched on
+    # while preset 4 is up and off again after, as the user guide says ("or
+    # switches on, if the track already has one"). Its settings are not touched.
     def test_users_own_chord_off(self):
-        self.check_users_chord(False)
+        chord = Live.chord_device(self.song.events, on=False)  # untagged
+        self.add_first(chord)
+        self.load()
+        self.preset(3)
+        self.assertTrue(chord_on(chord))
+        self.preset(0)
+        self.assertFalse(chord_on(chord))
+        self.assertEqual(self.rig.events_of('insert device'), [])
 
 
 # ------------------------------------------------------------------ startup intro

@@ -22,13 +22,21 @@ class FaultLog(object):
         self._write = write     # callable taking one string; None until Live's log is up
         self._faults = set()
         self._notes = set()
+        # Lines logged before Live's log is up (the framework's constructor
+        # can already call our handlers). They are latched like any other, so
+        # dropping them would lose them for good: kept until attach().
+        self._pending = []
 
     def attach(self, write):
         self._write = write
+        pending, self._pending = self._pending, []
+        for text in pending:
+            self._emit(text)
 
     def _emit(self, text):
         write = self._write
         if write is None:
+            self._pending.append(text)
             return
         try:
             write('%s: %s' % (self._prefix, text))

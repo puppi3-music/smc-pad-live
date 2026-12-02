@@ -71,7 +71,8 @@ at the moment it's needed:
 - Each script class keeps a class-level list, `_active_instances`, joined at the end of the constructor and left in
   `disconnect()`. The first entry is the one the others use.
 - A script that wants another does `__import__('MVave_SMC_KNOBS.surface', …)` and reads that list. A failed
-  import counts as "not loaded" (`MVave_SMC_KNOBS/siblings.py` does this for KNOBS).
+  import counts as "not loaded". PAD and STEPSEQ look KNOBS up this way; KNOBS finds the other two through
+  `MVave_SMC_KNOBS/siblings.py`.
 - **Never keep the result.** Live loads the rows in an order no script controls, and a script can be reloaded, which
   makes a new instance. Look the other script up each time.
 - **No package imports another at load time.** Each must load and work with the other two missing. That is why

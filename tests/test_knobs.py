@@ -527,6 +527,23 @@ class LatchCap(unittest.TestCase):
         self.assertEqual(len(lines), 33)
         self.assertIn('logging no more', lines[-1])
 
+    def test_lines_before_attach_are_kept(self):
+        # The framework's constructor can call a handler before Live's log is
+        # attached; that fault is latched, so it must not be lost.
+        for package in ('MVave_SMC_PAD', 'MVave_SMC_STEPSEQ', 'MVave_SMC_KNOBS'):
+            faults = module(package + '.fault_log')
+            log = faults.FaultLog('X')
+            try:
+                raise ValueError('early')
+            except ValueError:
+                log.exception('constructor')
+            log.once('early note')
+            lines = []
+            log.attach(lines.append)
+            self.assertEqual(len(lines), 2, package)
+            self.assertIn('constructor failed', lines[0])
+            self.assertEqual(lines[1], 'X: early note')
+
 
 # ------------------------------------------------------------------ session box
 

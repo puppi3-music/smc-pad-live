@@ -29,7 +29,7 @@ from .sysex import (STATE_REQUEST, PRESET_OFFSET, BANK_OFFSET, state_write, read
 SCRIPT_NAME = 'MVave_SMC_KNOBS'
 # Raise by one in every change to this script, so the 'loaded' line in a
 # user's Log.txt says which version they have installed.
-SCRIPT_REVISION = 1
+SCRIPT_REVISION = 2
 NOTE_ON, CC = 0x90, 0xB0
 SYSEX_START = 0xF0
 ENCODER_CC_SET = frozenset(S.ENCODER_CCS)

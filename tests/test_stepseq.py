@@ -768,6 +768,14 @@ class LengthAndButtons(StepCase, unittest.TestCase):
         self.with_mod(self.pad, 13)                         # 37
         self.assertEqual(self.lit(), {12: DRUMS.colour_of_pitch(37)})
 
+    def test_overview_opens_on_a_pick_made_in_focus(self):
+        # The guide: Stop shows the drum you picked as the bottom row, even
+        # when it was picked in the 16-step view.
+        self.clip.add_note(42, 0.0)
+        self.with_mod(self.pad, 10)                         # 42, F#1
+        self.button(STOP)
+        self.assertEqual(self.lit(), {12: DRUMS.colour_of_pitch(42)})
+
     def test_clip_length(self):
         self.loop(20)
         self.with_mod(self.button, RIGHT)

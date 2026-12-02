@@ -5,10 +5,10 @@ improvements to the guide are all welcome.
 
 ## Before you start
 
-- **Found a bug?** Open an issue with the bug report form. Attach the lines from
+- **Found a bug?** Open an issue. Attach the lines from
   Live's `Log.txt` that mention `MVave` or `SMC`: they usually say what went
   wrong. [docs/INSTALL.md](docs/INSTALL.md) says where `Log.txt` lives.
-- **Measured something on the hardware?** Use the hardware finding form. The
+- **Measured something on the hardware?** Open an issue with what you found. The
   reference in [docs/HARDWARE.md](docs/HARDWARE.md) is built from measurements,
   so say how you measured (the probe in [docs/PROBE.md](docs/PROBE.md), a MIDI
   monitor, …) and on which firmware or editor version.
@@ -34,8 +34,7 @@ pitfalls that fail silently.
    and restart Live). Say in the pull
    request which Live version and OS you tried, or that you could not.
 4. Raise `SCRIPT_REVISION` by one in each script you changed (it is at the top
-   of `MVave_SMC_PAD/MVave_SMC_PAD.py` and the matching file in the other two
-   folders). The script prints it in its `loaded (rev …)` line in `Log.txt`, so
+   of `surface.py` in each of the three script folders). The script prints it in its `loaded (rev …)` line in `Log.txt`, so
    a bug report shows which version someone has installed.
 
 Keep to the habits the code already has: `getattr`-guarded calls into Live's API,
