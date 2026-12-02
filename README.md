@@ -19,7 +19,7 @@ Four presets, switched on the controller with **Shift** + pad 1–4. **PAD BANK*
 | 3 | Scale keyboard, with knobs on the selected device | Key and scale |
 | 4 | Chords, with knobs on the selected device | Key and scale |
 
-The knobs work on every preset. The [user guide](docs/smc-pad-guide.html) shows what every pad, button and knob does.
+The knobs work on every preset. The [user guide](https://puppi3-music.github.io/smc-pad-live/smc-pad-guide.html) shows what every pad, button and knob does.
 
 ## Quick start
 
@@ -42,7 +42,7 @@ The scripts run on Live's own Python and need nothing else installed.
 
 | Page | For |
 |---|---|
-| [User guide](docs/smc-pad-guide.html) | Playing: what each preset does |
+| [User guide](https://puppi3-music.github.io/smc-pad-live/smc-pad-guide.html) | Playing: what each preset does |
 | [INSTALL.md](docs/INSTALL.md) | Setting up, updating, uninstalling, finding `Log.txt` |
 | [HARDWARE.md](docs/HARDWARE.md) | The controller's ports, notes, LEDs and SysEx, as measured |
 | [PROBE.md](docs/PROBE.md) | `tools/probe.py`, for testing the controller without Live |
