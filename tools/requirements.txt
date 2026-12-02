@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 puppi3-music
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# MIDI packages for tools/probe.py and tools/play_intro.py (Python 3.8+).
+# Pinned on purpose: run_probe.bat reinstalls when this file changes.
+# packaging is mido's own dependency (mido leaves it unbounded); pinned so the
+# install is the same every time.
+mido==1.3.3
+python-rtmidi==1.5.8
+packaging==24.2
